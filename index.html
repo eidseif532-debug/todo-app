@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مهامي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    // تطبيق الوضع المحفوظ قبل رسم الصفحة لتجنب الوميض
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("todo-app-theme"); } catch (e) {}
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#14213d">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>مهامي</h1>
+      <p class="date" id="date"></p>
+      <button type="button" id="theme" class="theme-toggle" aria-label="التبديل إلى الوضع الداكن">☾</button>
+    </header>
+
+    <section class="progress" aria-live="polite">
+      <p class="count">
+        <span id="doneCount">٠</span>
+        <span class="of">من</span>
+        <span id="totalCount">٠</span>
+      </p>
+      <p class="label">مهمة منجزة</p>
+      <div class="bar"><div class="fill" id="fill"></div></div>
+      <p class="alerts" id="alerts" hidden></p>
+    </section>
+
+    <form id="form" autocomplete="off">
+      <input id="input" type="text" placeholder="اكتب مهمة جديدة" aria-label="مهمة جديدة" maxlength="120" required>
+      <select id="category" aria-label="التصنيف">
+        <option value="">بدون تصنيف</option>
+        <option value="personal">شخصي</option>
+        <option value="work">عمل</option>
+        <option value="study">دراسة</option>
+      </select>
+      <select id="priority" aria-label="الأولوية">
+        <option value="low">أولوية منخفضة</option>
+        <option value="medium" selected>أولوية متوسطة</option>
+        <option value="high">أولوية عالية</option>
+      </select>
+      <input id="due" type="date" aria-label="تاريخ الاستحقاق (اختياري)">
+      <button type="submit">أضف مهمة</button>
+    </form>
+
+    <div class="filters" role="group" aria-label="تصفية المهام">
+      <button type="button" data-filter="all" class="active">الكل</button>
+      <button type="button" data-filter="active">المتبقية</button>
+      <button type="button" data-filter="done">المنجزة</button>
+      <select id="categoryFilter" aria-label="تصفية حسب التصنيف">
+        <option value="all">كل التصنيفات</option>
+        <option value="personal">شخصي</option>
+        <option value="work">عمل</option>
+        <option value="study">دراسة</option>
+        <option value="none">بدون تصنيف</option>
+      </select>
+      <select id="sort" aria-label="ترتيب المهام">
+        <option value="newest">الأحدث أولاً</option>
+        <option value="priority">حسب الأولوية</option>
+        <option value="due">حسب الاستحقاق</option>
+      </select>
+    </div>
+
+    <ul id="list"></ul>
+    <p class="empty" id="empty" hidden></p>
+
+    <footer>
+      <span id="left"></span>
+      <button type="button" id="clear">امسح المنجزة</button>
+    </footer>
+
+    <div class="tools">
+      <button type="button" id="export">تصدير المهام</button>
+      <button type="button" id="import">استيراد مهام</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+    <p class="status" id="status" role="status" hidden></p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

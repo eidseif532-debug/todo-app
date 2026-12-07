@@ -1,0 +1,11 @@
+# ملفات النظام
+.DS_Store
+Thumbs.db
+
+# محررات
+.vscode/
+.idea/
+
+# ملفات سرية ومكتبات
+.env
+node_modules/
